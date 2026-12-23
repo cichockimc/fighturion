@@ -15,8 +15,14 @@ export default defineConfig({
     launchOptions: executablePath ? { executablePath } : {},
   },
   projects: [
-    { name: 'phone' },
-    { name: 'small phone', use: { viewport: { width: 360, height: 640 } } },
+    { name: 'phone', testMatch: 'page.spec.ts' },
+    {
+      name: 'small phone',
+      testMatch: 'page.spec.ts',
+      use: { viewport: { width: 360, height: 640 } },
+    },
+    // Needs a local build, so it is left out when testing the live site.
+    ...(liveUrl ? [] : [{ name: 'live mode', testMatch: 'live-mode.spec.ts' }]),
   ],
   webServer: liveUrl
     ? undefined

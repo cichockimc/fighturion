@@ -36,6 +36,7 @@ h1 {
   margin: 0;
   font: 700 clamp(2.5rem, 13vw, 3.75rem)/1 Georgia, 'Noto Serif', serif;
   letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
 }
 
 .year {
