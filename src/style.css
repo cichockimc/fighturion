@@ -1,0 +1,58 @@
+:root {
+  --ground: #26323a;
+  --silver: #c3cbc8;
+  --text: #eef1ef;
+  --copper: #e09a6c;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font: 1.0625rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 1.25rem;
+}
+
+.coin {
+  height: auto;
+  width: min(62vw, 15rem);
+  margin: auto 0 1.5rem -0.75rem;
+}
+
+h1 {
+  margin: 0;
+  font: 700 clamp(2.5rem, 13vw, 3.75rem)/1 Georgia, 'Noto Serif', serif;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.year {
+  margin: 0.5rem 0 1rem;
+  color: var(--copper);
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0;
+  max-width: 34ch;
+}
+
+footer {
+  margin-top: auto;
+  padding-top: 2rem;
+  color: var(--silver);
+  font-size: 0.875rem;
+}
