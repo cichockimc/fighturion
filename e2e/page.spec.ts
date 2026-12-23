@@ -20,3 +20,9 @@ test('does not scroll sideways', async ({ page }) => {
   );
   expect(overflow).toBe(0);
 });
+
+test('is in English', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.getByText('AD 270', { exact: true })).toBeVisible();
+});
