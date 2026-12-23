@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 import pkg from './package.json' with { type: 'json' };
-import { formatVersion } from './src/version';
+import { formatVersion } from './src/version.ts';
 
 export default defineConfig({
   base: '/fighturion/',
