@@ -8,6 +8,14 @@ on:
 permissions:
   contents: read
 
+# One run at a time per branch or pull request, from tests to live check. On main this stops
+# the next deployment from replacing the page while the last one is still being checked.
+# queue: max keeps every waiting run; the default would drop all but the newest.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+  queue: max
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -38,9 +46,6 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    concurrency:
-      group: pages
-      cancel-in-progress: false
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
